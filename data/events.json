@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-10-31",
+  "updatedAt": "2026-11-30",
   "series": [
     {
       "id": "american-craft-beer-experience",
@@ -2499,12 +2499,12 @@
       "officialUrl": "https://oirase.beer/saturday-night/",
       "ticketUrl": null,
       "note": "十和田市内から無料シャトルバスあり",
-      "lastVerified": "2026-10-31",
+      "lastVerified": "2026-11-30",
       "sources": [
         {
           "title": "奥入瀬ビール 公式サイト",
           "url": "https://oirase.beer/saturday-night/",
-          "accessedAt": "2026-10-31"
+          "accessedAt": "2026-11-30"
         }
       ]
     },
@@ -2523,12 +2523,12 @@
       "officialUrl": "https://oirase.beer/saturday-night/",
       "ticketUrl": null,
       "note": "十和田市内から無料シャトルバスあり",
-      "lastVerified": "2026-10-31",
+      "lastVerified": "2026-11-30",
       "sources": [
         {
           "title": "奥入瀬ビール 公式サイト",
           "url": "https://oirase.beer/saturday-night/",
-          "accessedAt": "2026-10-31"
+          "accessedAt": "2026-11-30"
         }
       ]
     },
@@ -2547,12 +2547,12 @@
       "officialUrl": "https://oirase.beer/saturday-night/",
       "ticketUrl": null,
       "note": "十和田市内から無料シャトルバスあり",
-      "lastVerified": "2026-10-31",
+      "lastVerified": "2026-11-30",
       "sources": [
         {
           "title": "奥入瀬ビール 公式サイト",
           "url": "https://oirase.beer/saturday-night/",
-          "accessedAt": "2026-10-31"
+          "accessedAt": "2026-11-30"
         }
       ]
     },
@@ -2571,12 +2571,12 @@
       "officialUrl": "https://oirase.beer/saturday-night/",
       "ticketUrl": null,
       "note": "十和田市内から無料シャトルバスあり",
-      "lastVerified": "2026-10-31",
+      "lastVerified": "2026-11-30",
       "sources": [
         {
           "title": "奥入瀬ビール 公式サイト",
           "url": "https://oirase.beer/saturday-night/",
-          "accessedAt": "2026-10-31"
+          "accessedAt": "2026-11-30"
         }
       ]
     },
@@ -2595,12 +2595,12 @@
       "officialUrl": "https://oirase.beer/saturday-night/",
       "ticketUrl": null,
       "note": "十和田市内から無料シャトルバスあり",
-      "lastVerified": "2026-10-31",
+      "lastVerified": "2026-11-30",
       "sources": [
         {
           "title": "奥入瀬ビール 公式サイト",
           "url": "https://oirase.beer/saturday-night/",
-          "accessedAt": "2026-10-31"
+          "accessedAt": "2026-11-30"
         }
       ]
     },
@@ -2619,12 +2619,12 @@
       "officialUrl": "https://oirase.beer/saturday-night/",
       "ticketUrl": null,
       "note": "十和田市内から無料シャトルバスあり",
-      "lastVerified": "2026-10-31",
+      "lastVerified": "2026-11-30",
       "sources": [
         {
           "title": "奥入瀬ビール 公式サイト",
           "url": "https://oirase.beer/saturday-night/",
-          "accessedAt": "2026-10-31"
+          "accessedAt": "2026-11-30"
         }
       ]
     },
@@ -2643,12 +2643,12 @@
       "officialUrl": "https://oirase.beer/saturday-night/",
       "ticketUrl": null,
       "note": "十和田市内から無料シャトルバスあり",
-      "lastVerified": "2026-10-31",
+      "lastVerified": "2026-11-30",
       "sources": [
         {
           "title": "奥入瀬ビール 公式サイト",
           "url": "https://oirase.beer/saturday-night/",
-          "accessedAt": "2026-10-31"
+          "accessedAt": "2026-11-30"
         }
       ]
     },
@@ -2667,12 +2667,12 @@
       "officialUrl": "https://oirase.beer/saturday-night/",
       "ticketUrl": null,
       "note": "十和田市内から無料シャトルバスあり",
-      "lastVerified": "2026-10-31",
+      "lastVerified": "2026-11-30",
       "sources": [
         {
           "title": "奥入瀬ビール 公式サイト",
           "url": "https://oirase.beer/saturday-night/",
-          "accessedAt": "2026-10-31"
+          "accessedAt": "2026-11-30"
         }
       ]
     },
@@ -2745,6 +2745,30 @@
           "title": "カフェ お家パン オブ 公式サイト",
           "url": "https://www.cafeof.com/index.html",
           "accessedAt": "2026-10-31"
+        }
+      ]
+    },
+    {
+      "id": "highlandport-beer-party-2026-12",
+      "seriesId": "highlandport-beer-party",
+      "edition": "2026年12月",
+      "status": "scheduled",
+      "startDate": "2026-12-19",
+      "endDate": "2026-12-19",
+      "hours": "15:30〜18:30",
+      "prefecture": "fukushima",
+      "city": "西白河郡西郷村",
+      "venue": "カフェ お家パン オブ",
+      "priceNote": null,
+      "officialUrl": "https://www.cafeof.com/index.html",
+      "ticketUrl": null,
+      "note": "",
+      "lastVerified": "2026-11-30",
+      "sources": [
+        {
+          "title": "カフェ お家パン オブ 公式サイト",
+          "url": "https://www.cafeof.com/index.html",
+          "accessedAt": "2026-11-30"
         }
       ]
     },
@@ -3522,7 +3546,7 @@
       "status": "scheduled",
       "ticketUrl": null,
       "note": "毎月第3土曜のみ営業（1〜3月は休業）。車・自転車の来場はテイクアウトのみ",
-      "lastVerified": "2026-10-31",
+      "lastVerified": "2026-11-30",
       "id": "tsugaru-brewing-taproom-2026-12-19",
       "seriesId": "tsugaru-brewing-taproom",
       "startDate": "2026-12-19",
@@ -3537,7 +3561,7 @@
         {
           "title": "津軽醸造 公式サイト（タップルーム）",
           "url": "https://tsugarubrewing.com/pages/taproominfo",
-          "accessedAt": "2026-10-31"
+          "accessedAt": "2026-11-30"
         }
       ]
     },
@@ -3575,11 +3599,11 @@
       "status": "scheduled",
       "ticketUrl": null,
       "note": "申込・問合せは店舗へ電話（0197-61-0484）。定員になり次第締切",
-      "lastVerified": "2026-10-31",
+      "lastVerified": "2026-11-30",
       "id": "baeren-ariv-kitakami-beer-party-2026-12-22",
       "seriesId": "baeren-ariv-kitakami-beer-party",
-      "startDate": "2026-12-22",
-      "endDate": "2026-12-22",
+      "startDate": "2026-12-15",
+      "endDate": "2026-12-15",
       "hours": "19:00〜",
       "prefecture": "iwate",
       "city": "北上市",
@@ -3590,12 +3614,41 @@
         {
           "title": "アリーブ 公式サイト（イベント情報）",
           "url": "http://www.ariv.co.jp/event.php",
-          "accessedAt": "2026-10-31"
+          "accessedAt": "2026-11-30"
         },
         {
           "title": "ベアレン醸造所 公式サイト（イベント情報からのリンク）",
           "url": "https://www.baerenbier.co.jp/event/",
-          "accessedAt": "2026-10-31"
+          "accessedAt": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "edition": null,
+      "status": "scheduled",
+      "ticketUrl": null,
+      "note": "申込・問合せは店舗へ電話（0197-61-0484）。定員になり次第締切",
+      "lastVerified": "2026-11-30",
+      "id": "baeren-ariv-kitakami-beer-party-2027-01-19",
+      "seriesId": "baeren-ariv-kitakami-beer-party",
+      "startDate": "2027-01-19",
+      "endDate": "2027-01-19",
+      "hours": "19:00〜",
+      "prefecture": "iwate",
+      "city": "北上市",
+      "venue": "アリーブ北上店",
+      "priceNote": "5,500円（税込）",
+      "officialUrl": "http://www.ariv.co.jp/event.php",
+      "sources": [
+        {
+          "title": "アリーブ 公式サイト（イベント情報）",
+          "url": "http://www.ariv.co.jp/event.php",
+          "accessedAt": "2026-11-30"
+        },
+        {
+          "title": "ベアレン醸造所 公式サイト（イベント情報からのリンク）",
+          "url": "https://www.baerenbier.co.jp/event/",
+          "accessedAt": "2026-11-30"
         }
       ]
     }
