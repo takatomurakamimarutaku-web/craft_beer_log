@@ -273,9 +273,9 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--p
 .input-suffix { display: flex; align-items: center; gap: 6px; }
 .input-suffix span { color: var(--muted); }
 .form-footer {
-  position: sticky; bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 8px); z-index: 5;
-  margin: 0 -16px; padding: var(--sp-2) var(--sp-4);
-  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  position: sticky; bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom)); z-index: 5; /* タブとの間に隙間を作らない（下の文字が透けて見えるため） */
+  margin: 0 -16px; padding: var(--sp-2) var(--sp-4) var(--sp-5); /* 下は中央の＋ボタンのはみ出し分を空ける */
+  background: color-mix(in srgb, var(--bg) 96%, transparent);
   -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
   border-top: 1px solid var(--separator);
 }
@@ -674,7 +674,7 @@ a.summary-card:active { transform: scale(0.985); }
 .welcome h2:focus { outline: none; }
 .welcome p { margin: 0.5em 0; }
 .welcome-art { display: grid; place-items: center; }
-.welcome-glass { width: 88px; height: 88px; padding: 12px; border-radius: 22px; background: var(--brand-grad); --beer: #ffd27a; --beer-hi: #fff; --foam: #fff; box-shadow: 0 8px 20px rgba(232, 81, 58, 0.3); }
+.welcome-icon { width: 88px; height: 88px; border-radius: 22px; box-shadow: var(--shadow-lg); }
 .welcome-strong { font-weight: 700; }
 .welcome-buttons { display: grid; gap: 10px; margin-top: 18px; }
 .welcome-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; }
