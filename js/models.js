@@ -94,3 +94,24 @@ export function styleLabel(beer, styles) {
   const s = styles.find((x) => x.id === beer.styleId);
   return s ? s.name : beer.styleId;
 }
+
+/**
+ * 銘柄の統合：残す銘柄（into）の空欄を、まとめる銘柄（from）の内容で埋める（純粋関数）。
+ * どちらかが「飲んだ」なら「飲んだ」。メモは両方あれば改行でつなぐ。
+ */
+export function mergeBeerFields(into, from) {
+  const out = { ...into };
+  if (!out.brewery?.trim() && from.brewery) {
+    out.brewery = from.brewery;
+    if (from.breweryId) out.breweryId = from.breweryId;
+  }
+  if (!out.styleId && from.styleId) {
+    out.styleId = from.styleId;
+    out.styleOther = from.styleOther || '';
+  }
+  if ((out.abv === null || out.abv === undefined) && typeof from.abv === 'number') out.abv = from.abv;
+  const memos = [into.memo, from.memo].map((m) => (m || '').trim()).filter(Boolean);
+  out.memo = memos.length === 2 && memos[0] !== memos[1] ? memos.join('\n') : memos[0] || '';
+  if (into.status === 'tried' || from.status === 'tried') out.status = 'tried';
+  return withBeerKeys(out);
+}
