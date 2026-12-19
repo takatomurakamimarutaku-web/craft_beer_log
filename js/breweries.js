@@ -218,3 +218,31 @@ export function addressText(b) {
 export function isSafeUrl(url) {
   return typeof url === 'string' && /^https?:\/\/[^\s]+$/i.test(url);
 }
+
+/**
+ * ブリュワー欄の入力候補。自分が過去に入力した名前（使用回数の多い順）を先に、
+ * 続けてブリュワー情報の名前を並べる。よみがな・英語名・別名でも探せるよう、キーは改行でつないで持つ。
+ * @param {Array<{value: string, key: string, count: number}>} own Repository.listDistinctValues('brewery') の結果
+ * @param {object[]} list ブリュワー情報
+ * @returns {Array<{label: string, value: string, key: string, sub: string}>}
+ */
+export function brewerySuggestItems(own, list) {
+  const seen = new Set();
+  const out = [];
+  for (const o of own || []) {
+    seen.add(o.key);
+    out.push({ label: o.value, value: o.value, key: o.key, sub: `${o.count}件` });
+  }
+  for (const b of activeBreweries(list)) {
+    const key = normalize(b.name);
+    if (!key || seen.has(key)) continue;
+    seen.add(key);
+    out.push({
+      label: b.name,
+      value: b.name,
+      key: namesOf(b).map(normalize).join('\n'),
+      sub: [PREFS[b.prefCode], b.city].filter(Boolean).join(' '),
+    });
+  }
+  return out;
+}

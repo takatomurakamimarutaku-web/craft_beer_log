@@ -1,6 +1,6 @@
 // Service Worker
 // ファイルを変更したら CACHE_VERSION を上げる（README「キャッシュ更新手順」参照）
-const CACHE_VERSION = 'v52';
+const CACHE_VERSION = 'v53';
 const CACHE_NAME = `craft-beer-log-${CACHE_VERSION}`;
 const EVENTS_URL = 'data/events.json';
 
@@ -14,6 +14,7 @@ const PRECACHE_URLS = [
   'js/backup.js',
   'js/breweries.js',
   'js/charts.js',
+  'js/csv.js',
   'js/collection.js',
   'js/db.js',
   'js/errors.js',

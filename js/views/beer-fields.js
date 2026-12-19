@@ -1,11 +1,13 @@
 // 銘柄の入力欄（記録の登録画面・銘柄の編集画面・飲みたいリストで共通）
 import { h, field, attachSuggest } from '../ui.js';
+import { brewerySuggestItems } from '../breweries.js';
 
 /**
  * ブリュワー・スタイル・度数（・メモ）の入力欄を作る。
+ * breweries は過去に入力した名前、directory はブリュワー情報（全国の一覧）。どちらも候補に出す。
  * @returns {{ el, read: () => object }}
  */
-export function beerFields({ beer = {}, styles, breweries, withMemo = false, idPrefix = 'b' }) {
+export function beerFields({ beer = {}, styles, breweries, directory = [], withMemo = false, idPrefix = 'b' }) {
   const brewery = h('input', { id: `${idPrefix}-brewery`, type: 'text', value: beer.brewery || '', enterkeyhint: 'next' });
   const style = h(
     'select',
@@ -43,9 +45,8 @@ export function beerFields({ beer = {}, styles, breweries, withMemo = false, idP
   // 度数ラベルのタップで入力欄にフォーカスさせる
   el.querySelector('[data-field="abv"] label').setAttribute('for', abv.id);
 
-  attachSuggest(brewery, {
-    items: () => breweries.map((b) => ({ label: b.value, key: b.key, value: b.value, sub: `${b.count}件` })),
-  });
+  const suggestItems = brewerySuggestItems(breweries, directory);
+  attachSuggest(brewery, { items: () => suggestItems });
 
   return {
     el,
