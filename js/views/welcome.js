@@ -1,5 +1,5 @@
 // はじめての案内（初回起動時）とホーム画面への追加の手順
-import { h, glassIcon, trapFocus, confirmDialog } from '../ui.js';
+import { h, trapFocus, confirmDialog } from '../ui.js';
 import { currentInstallState } from '../install.js';
 
 export const ONBOARDED_KEY = 'onboardedAt';
@@ -28,7 +28,7 @@ export function showWelcome(db) {
 
     function ageStep() {
       show(
-        h('div', { class: 'welcome-art' }, glassIcon('welcome-glass')),
+        h('div', { class: 'welcome-art' }, h('img', { class: 'welcome-icon', src: 'icons/icon.svg', alt: '', width: '88', height: '88' })),
         steps(1),
         title('ホップ手帖へようこそ'),
         h('p', { text: '飲んだクラフトビールを記録して、あとから探したり振り返ったりできるアプリです。' }),

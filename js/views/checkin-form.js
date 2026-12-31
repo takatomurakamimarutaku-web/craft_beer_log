@@ -27,6 +27,29 @@ export function quickBeers(beers, checkins, { recent = 6, want = 3 } = {}) {
   return [...out, ...wants.map((b) => ({ beer: b, want: true }))];
 }
 
+/**
+ * 「前回と同じ内容で記録」で引き継ぐ項目（純粋関数）。日付・評価・メモ・写真は引き継がない。
+ * 前回がイベントでの記録なら、場所は引き継がない（イベントはその日限りのため）。
+ */
+export function repeatFields(prev) {
+  if (!prev) return null;
+  const fromEvent = Boolean(prev.place?.eventId);
+  return {
+    place: { type: prev.place?.type || 'drank', name: fromEvent ? '' : prev.place?.name || '' },
+    serving: prev.serving ?? null,
+    volumeMl: prev.volumeMl ?? null,
+    price: prev.price ?? null,
+  };
+}
+
+/** 引き継ぐ内容の短い説明（例：「樽生・473ml・1,200円・○○タップルーム」）。引き継ぐものが無ければ空文字 */
+export function repeatSummary(f) {
+  if (!f) return '';
+  return [f.serving ? SERVING_LABELS[f.serving] : '', f.volumeMl !== null ? `${f.volumeMl}ml` : '', f.price !== null ? `${f.price.toLocaleString('ja-JP')}円` : '', f.place.name]
+    .filter(Boolean)
+    .join('・');
+}
+
 export const DRAFT_KEY = 'checkinDraft';
 
 /**
@@ -90,7 +113,7 @@ export function checkinFromDraft(d) {
 
 export async function render({ app, outlet, params, query }) {
   const editing = Boolean(params.id);
-  const [beers, breweries, places, knowledge, eventData, planList, recentCheckins] = await Promise.all([
+  const [beers, breweries, places, knowledge, eventData, planList, recentCheckins, directory] = await Promise.all([
     app.db.listBeers(),
     app.db.listDistinctValues('brewery'),
     app.db.listDistinctValues('place'),
@@ -98,6 +121,7 @@ export async function render({ app, outlet, params, query }) {
     app.loadEvents().catch(() => null),
     app.db.listEventPlans().catch(() => []),
     editing ? [] : app.db.listCheckins(),
+    editing ? [] : app.loadBreweries().then((d) => d.list, () => []),
   ]);
   const events = joinEvents(eventData);
   const plans = new Map(planList.map((p) => [p.id, p]));
@@ -123,6 +147,13 @@ export async function render({ app, outlet, params, query }) {
     checkin = createCheckin({ date: day, place: { type: 'drank', name: fromEvent.name, eventId: fromEvent.id } });
   }
   let selected = beers.find((b) => b.id === (editing ? checkin.beerId : restoring ? draft.beerId : query.beerId)) || null;
+  // 銘柄ごとの前回の記録（recentCheckins は新しい順）。「前回と同じ内容」に使う
+  const lastOf = (beerId) => recentCheckins.find((c) => c.beerId === beerId) || null;
+  // 銘柄の画面の「前回と同じ内容で記録」から開いたとき
+  if (!editing && !restoring && !fromEvent && selected && query.again === '1') {
+    const f = repeatFields(lastOf(selected.id));
+    if (f) checkin = createCheckin(f);
+  }
 
   // ---- 写真の状態 ----
   const urls = new Set();
@@ -143,7 +174,7 @@ export async function render({ app, outlet, params, query }) {
   const matchNotice = h('div', { class: 'notice', hidden: true });
   const selectedView = h('div', { class: 'selected-beer', hidden: true });
   if (restoring) name.value = draft.name || '';
-  const newBeer = beerFields({ beer: restoring ? draft.beer || {} : {}, styles: app.styles, breweries, idPrefix: 'f' });
+  const newBeer = beerFields({ beer: restoring ? draft.beer || {} : {}, styles: app.styles, breweries, directory, idPrefix: 'f' });
   const newBeerBox = h('div', { class: 'new-beer' }, h('p', { class: 'field-hint', text: '新しい銘柄として登録します' }), newBeer.el);
   // 最近飲んだ銘柄・飲みたいリストから1タップで選べるようにする
   const quick = quickBeers(beers, recentCheckins);
@@ -216,6 +247,7 @@ export async function render({ app, outlet, params, query }) {
           h('div', { class: 'muted small', text: selected.status === 'want' ? '飲みたいリストの銘柄に記録' : '登録済みの銘柄に記録' }),
           h('strong', { text: selected.name }),
           meta ? h('div', { class: 'small muted', text: meta }) : null,
+          repeatLink(selected),
         ),
         h('button', {
           type: 'button',
@@ -229,6 +261,21 @@ export async function render({ app, outlet, params, query }) {
       );
     }
     updateMatchNotice();
+  }
+  /** 前回の記録があれば、その内容（場所・提供形態・容量・価格）を入れるリンクを出す */
+  function repeatLink(b) {
+    const f = repeatFields(lastOf(b.id));
+    const summary = repeatSummary(f);
+    if (!summary) return null;
+    return h('button', {
+      type: 'button',
+      class: 'link repeat-link',
+      text: `前回と同じ内容にする（${summary}）`,
+      onclick: () => {
+        applyRepeat(f);
+        showToast('前回の内容を入れました');
+      },
+    });
   }
   if (!editing) selectBeer(selected);
 
@@ -293,31 +340,45 @@ export async function render({ app, outlet, params, query }) {
   date.addEventListener('change', renderEventField);
   renderEventField();
 
+  // 「前回と同じ内容にする」で選び直せるよう、選択部品は作り直せる形にしておく
+  const makePlaceTypeSeg = () =>
+    segmented({
+      name: '飲んだ／買った',
+      options: Object.entries(PLACE_TYPE_LABELS).map(([value, label]) => ({ value, label })),
+      value: placeType,
+      onChange: (v) => (placeType = v),
+    });
+  const makeServingSeg = () =>
+    segmented({
+      name: '提供形態',
+      options: Object.entries(SERVING_LABELS).map(([value, label]) => ({ value, label })),
+      value: serving,
+      allowEmpty: true,
+      onChange: (v) => (serving = v),
+    });
+  let placeTypeSeg;
+  let servingSeg;
+  function applyRepeat(f) {
+    placeType = f.place.type;
+    serving = f.serving;
+    // イベントを選んでいるときは、お店の欄（イベント名）をそのままにする
+    if (!eventId && f.place.name) placeName.value = f.place.name;
+    volume.value = f.volumeMl ?? '';
+    price.value = f.price ?? '';
+    const nextPlace = makePlaceTypeSeg();
+    const nextServing = makeServingSeg();
+    placeTypeSeg.replaceWith(nextPlace);
+    servingSeg.replaceWith(nextServing);
+    placeTypeSeg = nextPlace;
+    servingSeg = nextServing;
+  }
+
   recSection.append(
     field('日付', date, { name: 'date' }),
     eventField,
-    field(
-      '飲んだ／買った',
-      segmented({
-        name: '飲んだ／買った',
-        options: Object.entries(PLACE_TYPE_LABELS).map(([value, label]) => ({ value, label })),
-        value: placeType,
-        onChange: (v) => (placeType = v),
-      }),
-      { name: 'placeType' },
-    ),
+    field('飲んだ／買った', (placeTypeSeg = makePlaceTypeSeg()), { name: 'placeType' }),
     field('お店', placeName, { name: 'placeName' }),
-    field(
-      '提供形態',
-      segmented({
-        name: '提供形態',
-        options: Object.entries(SERVING_LABELS).map(([value, label]) => ({ value, label })),
-        value: serving,
-        allowEmpty: true,
-        onChange: (v) => (serving = v),
-      }),
-      { name: 'serving' },
-    ),
+    field('提供形態', (servingSeg = makeServingSeg()), { name: 'serving' }),
     h(
       'div',
       { class: 'field-row' },

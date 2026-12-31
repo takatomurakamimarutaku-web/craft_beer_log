@@ -8,6 +8,7 @@ import { renderShareCard } from '../share-card.js';
 import { resolveBreweryId } from '../breweries.js';
 import { buildBeerSummaries, similarBeers } from '../search.js';
 import { beerColor } from '../knowledge.js';
+import { repeatFields, repeatSummary } from './checkin-form.js';
 
 export async function render({ app, outlet, params }) {
   const beer = await app.db.getBeer(params.id);
@@ -73,6 +74,10 @@ export async function render({ app, outlet, params }) {
     'div',
     { class: 'actions' },
     h('a', { class: 'btn btn-primary', href: `#/checkin/new?beerId=${encodeURIComponent(beer.id)}`, text: '＋ この銘柄を記録' }),
+    // 前回の場所・提供形態・容量・価格を入れた状態で記録画面を開く
+    repeatSummary(repeatFields(checkins[0]))
+      ? h('a', { class: 'btn btn-wide', href: `#/checkin/new?beerId=${encodeURIComponent(beer.id)}&again=1`, text: '前回と同じ内容で記録' })
+      : null,
     h('a', { class: 'btn', href: `#/beer/${encodeURIComponent(beer.id)}/edit`, text: '編集' }),
     h('button', { type: 'button', class: 'btn', text: '共有', onclick: () => share() }),
     h('button', { type: 'button', class: 'btn btn-danger-text', text: '削除', onclick: () => removeBeer() }),

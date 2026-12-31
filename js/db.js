@@ -1,5 +1,5 @@
 // IndexedDB 操作
-import { withBeerKeys, applyIncomplete, compareCheckinsDesc } from './models.js';
+import { withBeerKeys, applyIncomplete, compareCheckinsDesc, mergeBeerFields } from './models.js';
 import { normalize } from './search.js';
 
 export const DB_NAME = 'craft-beer-log';
@@ -234,6 +234,34 @@ export class Repository {
       }
       beers.delete(id);
       return { beers: [beer], checkins: cs, photos: ps };
+    });
+  }
+
+  /**
+   * 銘柄の統合。fromId の記録をすべて intoId に付け替え、fromId の銘柄を削除する。
+   * intoId の空欄（ブリュワー・スタイル・度数・メモ）は fromId の内容で埋める。
+   * 「元に戻す」用に、変更前の銘柄2件と記録を返す（restoreSnapshot でそのまま戻せる）。
+   */
+  mergeBeers(fromId, intoId) {
+    if (fromId === intoId) return Promise.reject(new Error('同じ銘柄は統合できません'));
+    return this.run(['beers', 'checkins'], 'readwrite', async (tx) => {
+      const beers = tx.objectStore('beers');
+      const checkins = tx.objectStore('checkins');
+      const from = await req(beers.get(fromId));
+      const into = await req(beers.get(intoId));
+      if (!from || !into) throw new Error('銘柄が見つかりません');
+      const moved = await req(checkins.index('beerId').getAll(fromId));
+      const kept = await req(checkins.index('beerId').getAll(intoId));
+      const merged = mergeBeerFields(into, from);
+      const record = { ...merged, updatedAt: now() };
+      beers.put(record);
+      for (const c of moved) checkins.put(applyIncomplete({ ...c, beerId: intoId, updatedAt: now() }, record));
+      for (const c of kept) {
+        const next = applyIncomplete(c, record);
+        if (next.incomplete !== c.incomplete) checkins.put(next);
+      }
+      beers.delete(fromId);
+      return { beer: record, moved: moved.length, snapshot: { beers: [from, into], checkins: [...moved, ...kept], photos: [] } };
     });
   }
 

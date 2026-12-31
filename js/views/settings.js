@@ -2,12 +2,13 @@
 import { h, formatBytes, confirmDialog, showToast } from '../ui.js';
 import { createBackupBlob, backupFileName, parseBackup, BackupError, backupReminder, backupReminderText } from '../backup.js';
 import { errorText } from '../errors.js';
+import { checkinsToCsv, csvFileName } from '../csv.js';
 import { APP_VERSION } from '../version.js';
 import { currentInstallState } from '../install.js';
 import { showInstallGuide } from './welcome.js';
 
 export async function render({ app, outlet }) {
-  const [counts, lastBackupAt, estimate, persisted, cacheName, checkins, changelog] = await Promise.all([
+  const [counts, lastBackupAt, estimate, persisted, cacheName, checkins, changelog, beers, knowledge] = await Promise.all([
     app.db.counts(),
     app.db.getMeta('lastBackupAt'),
     navigator.storage?.estimate ? navigator.storage.estimate().catch(() => null) : null,
@@ -15,6 +16,9 @@ export async function render({ app, outlet }) {
     currentCacheName(),
     app.db.listCheckins(),
     fetch('data/changelog.json').then((r) => (r.ok ? r.json() : []), () => []),
+    // CSV 用。iOS は共有をタップ直後に呼ぶ必要があるため、先に読み込んでおく
+    app.db.listBeers(),
+    app.loadKnowledge().catch(() => ({ flavorTags: [] })),
   ]);
 
   const row = (label, value) => h('div', { class: 'kv' }, h('span', { class: 'muted', text: label }), h('span', { text: value }));
@@ -41,6 +45,20 @@ export async function render({ app, outlet }) {
     remind ? h('p', { class: 'field-hint warn', role: 'status', text: backupReminderText(remind) }) : null,
     h('p', { class: 'field-hint', text: '写真を含む全データを1つのファイル（JSON）に書き出します。iPhoneでは共有メニューから「ファイルに保存」を選んでください。' }),
     exportBtn,
+  );
+
+  const csvBtn = h('button', { type: 'button', class: 'btn btn-block', text: 'CSVで書き出す', disabled: !checkins.length, onclick: () => doCsv() });
+  const csv = h(
+    'section',
+    { class: 'panel' },
+    h('h3', { class: 'section-title', text: '表計算ソフト用の書き出し' }),
+    h('p', {
+      class: 'field-hint',
+      text: checkins.length
+        ? `記録${checkins.length}件を、1件1行のCSVファイルに書き出します（Excel・Numbers・Googleスプレッドシートで開けます）。写真は含みません。復元には使えないので、バックアップは上のボタンで作成してください。`
+        : '記録があると、1件1行のCSVファイルに書き出せます。',
+    }),
+    csvBtn,
   );
 
   let mode = 'merge';
@@ -94,7 +112,44 @@ export async function render({ app, outlet }) {
       : null,
   );
 
-  outlet.replaceChildren(usage, backup, restore, about);
+  outlet.replaceChildren(usage, backup, csv, restore, about);
+
+  /** ファイルを共有シート（無ければダウンロード）で渡す。利用者が共有を取り消したら false */
+  async function deliverFile(blob, name, type) {
+    const file = new File([blob], name, { type });
+    // iOS のホーム画面アプリではダウンロードリンクが使いにくいため、共有シートを優先する
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      try {
+        await navigator.share({ files: [file], title: name });
+        return true;
+      } catch (e) {
+        if (e.name === 'AbortError') return false;
+        console.warn(e);
+      }
+    }
+    const url = URL.createObjectURL(blob);
+    const a = h('a', { href: url, download: name });
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 60_000);
+    return true;
+  }
+
+  async function doCsv() {
+    csvBtn.disabled = true;
+    try {
+      const text = checkinsToCsv({ beers, checkins, styles: app.styles, flavorTags: knowledge.flavorTags || [] });
+      const blob = new Blob([text], { type: 'text/csv' });
+      const ok = await deliverFile(blob, csvFileName(), 'text/csv');
+      showToast(ok ? `CSVを書き出しました（記録${checkins.length}件）` : 'CSVの書き出しを中止しました');
+    } catch (e) {
+      console.error(e);
+      showToast(errorText(e, 'CSVを書き出し'), { duration: 8000 });
+    } finally {
+      csvBtn.disabled = false;
+    }
+  }
 
   async function doExport() {
     exportBtn.disabled = true;
@@ -103,28 +158,9 @@ export async function render({ app, outlet }) {
       const data = await app.db.dumpAll();
       const blob = await createBackupBlob(data);
       const name = backupFileName();
-      const file = new File([blob], name, { type: 'application/json' });
-      let done = false;
-      // iOS のホーム画面アプリではダウンロードリンクが使いにくいため、共有シートを優先する
-      if (navigator.canShare && navigator.canShare({ files: [file] })) {
-        try {
-          await navigator.share({ files: [file], title: name });
-          done = true;
-        } catch (e) {
-          if (e.name === 'AbortError') {
-            showToast('バックアップを中止しました');
-            return;
-          }
-          console.warn(e);
-        }
-      }
-      if (!done) {
-        const url = URL.createObjectURL(blob);
-        const a = h('a', { href: url, download: name });
-        document.body.append(a);
-        a.click();
-        a.remove();
-        setTimeout(() => URL.revokeObjectURL(url), 60_000);
+      if (!(await deliverFile(blob, name, 'application/json'))) {
+        showToast('バックアップを中止しました');
+        return;
       }
       await app.db.setMeta('lastBackupAt', new Date().toISOString());
       showToast(`バックアップを作成しました（${formatBytes(blob.size)}）`);

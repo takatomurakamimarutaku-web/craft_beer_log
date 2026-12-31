@@ -246,3 +246,30 @@ export function similarBeers(beer, summaries, styles, { n = 4, minScore = 2 } = 
   // 点が同じなら評価の高い順
   return out.sort((a, b) => b.score - a.score || (b.summary.avgRating ?? 0) - (a.summary.avgRating ?? 0)).slice(0, n);
 }
+
+// ---- 銘柄の統合 ----
+
+/** 表記ゆれを吸収した銘柄名のキー（空白・記号・長音の違いを無視） */
+export function looseNameKey(name) {
+  return normalize(name).replace(/[\s・･.,'’!！?？#＃&＆()（）\-‐‑–—―ー~〜]/g, '');
+}
+
+/**
+ * 同じ銘柄かもしれない候補（名前がほぼ同じ、または一方がもう一方を含む）。
+ * 同じ名前を先に、続けて含むものを名前の長さが近い順に返す。
+ */
+export function mergeCandidates(beer, beers, limit = 5) {
+  const key = looseNameKey(beer.name);
+  if (!key) return [];
+  const same = [];
+  const near = [];
+  for (const b of beers) {
+    if (b.id === beer.id) continue;
+    const k = looseNameKey(b.name);
+    if (!k) continue;
+    if (k === key) same.push(b);
+    else if (Math.min(k.length, key.length) >= 3 && (k.includes(key) || key.includes(k))) near.push(b);
+  }
+  near.sort((a, b) => Math.abs(looseNameKey(a.name).length - key.length) - Math.abs(looseNameKey(b.name).length - key.length));
+  return [...same, ...near].slice(0, limit);
+}
