@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-30",
+  "updatedAt": "2027-01-01",
   "series": [
     {
       "id": "american-craft-beer-experience",
@@ -884,6 +884,20 @@
       "usualPeriod": null,
       "breweryIds": [
         "baeren-kitayama"
+      ]
+    },
+    {
+      "id": "nanbu-craft-beer-night",
+      "name": "CRAFT BEER NIGHT（ハチトラ食堂）",
+      "kana": "くらふとびあないとはちとらしょくどう",
+      "kind": "brewery",
+      "prefecture": "iwate",
+      "officialUrl": "https://nanbucraft.com/",
+      "usualPeriod": null,
+      "breweryIds": [
+        "nanbu-craft",
+        "tono-brewing",
+        "rikuzentakata-microbrewery"
       ]
     }
   ],
@@ -2547,7 +2561,7 @@
       "officialUrl": "https://oirase.beer/saturday-night/",
       "ticketUrl": null,
       "note": "十和田市内から無料シャトルバスあり",
-      "lastVerified": "2026-11-30",
+      "lastVerified": "2027-01-01",
       "sources": [
         {
           "title": "奥入瀬ビール 公式サイト",
@@ -2571,7 +2585,7 @@
       "officialUrl": "https://oirase.beer/saturday-night/",
       "ticketUrl": null,
       "note": "十和田市内から無料シャトルバスあり",
-      "lastVerified": "2026-11-30",
+      "lastVerified": "2027-01-01",
       "sources": [
         {
           "title": "奥入瀬ビール 公式サイト",
@@ -2595,7 +2609,7 @@
       "officialUrl": "https://oirase.beer/saturday-night/",
       "ticketUrl": null,
       "note": "十和田市内から無料シャトルバスあり",
-      "lastVerified": "2026-11-30",
+      "lastVerified": "2027-01-01",
       "sources": [
         {
           "title": "奥入瀬ビール 公式サイト",
@@ -2619,7 +2633,7 @@
       "officialUrl": "https://oirase.beer/saturday-night/",
       "ticketUrl": null,
       "note": "十和田市内から無料シャトルバスあり",
-      "lastVerified": "2026-11-30",
+      "lastVerified": "2027-01-01",
       "sources": [
         {
           "title": "奥入瀬ビール 公式サイト",
@@ -2643,7 +2657,7 @@
       "officialUrl": "https://oirase.beer/saturday-night/",
       "ticketUrl": null,
       "note": "十和田市内から無料シャトルバスあり",
-      "lastVerified": "2026-11-30",
+      "lastVerified": "2027-01-01",
       "sources": [
         {
           "title": "奥入瀬ビール 公式サイト",
@@ -2667,7 +2681,7 @@
       "officialUrl": "https://oirase.beer/saturday-night/",
       "ticketUrl": null,
       "note": "十和田市内から無料シャトルバスあり",
-      "lastVerified": "2026-11-30",
+      "lastVerified": "2027-01-01",
       "sources": [
         {
           "title": "奥入瀬ビール 公式サイト",
@@ -3624,11 +3638,11 @@
       ]
     },
     {
-      "edition": null,
+      "edition": "新春ビール会",
       "status": "scheduled",
       "ticketUrl": null,
       "note": "申込・問合せは店舗へ電話（0197-61-0484）。定員になり次第締切",
-      "lastVerified": "2026-11-30",
+      "lastVerified": "2027-01-01",
       "id": "baeren-ariv-kitakami-beer-party-2027-01-19",
       "seriesId": "baeren-ariv-kitakami-beer-party",
       "startDate": "2027-01-19",
@@ -3643,12 +3657,60 @@
         {
           "title": "アリーブ 公式サイト（イベント情報）",
           "url": "http://www.ariv.co.jp/event.php",
-          "accessedAt": "2026-11-30"
+          "accessedAt": "2027-01-01"
         },
         {
           "title": "ベアレン醸造所 公式サイト（イベント情報からのリンク）",
           "url": "https://www.baerenbier.co.jp/event/",
           "accessedAt": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "id": "highlandport-beer-party-2027-01",
+      "seriesId": "highlandport-beer-party",
+      "edition": "2027年1月",
+      "status": "scheduled",
+      "startDate": "2027-01-16",
+      "endDate": "2027-01-16",
+      "hours": "15:30〜18:30",
+      "prefecture": "fukushima",
+      "city": "西白河郡西郷村",
+      "venue": "カフェ お家パン オブ",
+      "priceNote": null,
+      "officialUrl": "https://www.cafeof.com/index.html",
+      "ticketUrl": null,
+      "note": "",
+      "lastVerified": "2027-01-01",
+      "sources": [
+        {
+          "title": "カフェ お家パン オブ 公式サイト",
+          "url": "https://www.cafeof.com/index.html",
+          "accessedAt": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "nanbu-craft-beer-night-2027-02-06",
+      "seriesId": "nanbu-craft-beer-night",
+      "edition": "第2回",
+      "status": "scheduled",
+      "startDate": "2027-02-06",
+      "endDate": "2027-02-06",
+      "hours": "17:00〜22:00",
+      "prefecture": "iwate",
+      "city": "盛岡市",
+      "venue": "ハチトラ食堂＆ガレージ（盛岡市八幡町4-18）",
+      "priceNote": null,
+      "officialUrl": "https://nanbucraft.com/",
+      "ticketUrl": null,
+      "note": "遠野醸造・陸前高田マイクロブルワリー・NANBU CRAFT BREWERYが出店。19:30からガレージでライブ（30分）",
+      "lastVerified": "2027-01-01",
+      "sources": [
+        {
+          "title": "NANBU CRAFT 公式サイト（トップに埋め込まれたInstagram投稿）",
+          "url": "https://nanbucraft.com/",
+          "accessedAt": "2027-01-01"
         }
       ]
     }
